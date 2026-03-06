@@ -1,0 +1,44 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -std=c11 -DAGENT_PLATFORM_LINUX=1 -D_POSIX_C_SOURCE=199309L -D_GNU_SOURCE -DHAVE_LIBCURL=0 -Iinclude -IcJSON
+LDFLAGS = -lpthread -lm
+
+SRC_DIR = src
+CJSON_DIR = cJSON
+BUILD_DIR = build
+
+SOURCES = $(wildcard $(SRC_DIR)/*.c)
+OBJECTS = $(patsubst %.c,$(BUILD_DIR)/%.o,$(notdir $(SOURCES)))
+CJSON_OBJ = $(BUILD_DIR)/cJSON.o
+
+LIB = $(BUILD_DIR)/libagent.a
+BIN = $(BUILD_DIR)/agent
+
+.PHONY: all clean test lib agent
+
+all: lib agent
+
+lib: $(BUILD_DIR) $(LIB)
+
+agent: $(BIN)
+
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILD_DIR)/cJSON.o: $(CJSON_DIR)/cJSON.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(LIB): $(OBJECTS) $(CJSON_OBJ)
+	ar rcs $@ $^
+	@echo "Library created: $@"
+
+$(BIN): $(BUILD_DIR)/agent_cmd.o $(LIB)
+	$(CC) $(CFLAGS) $< -L$(BUILD_DIR) -lagent -lm -lpthread -o $@
+
+test: all
+	@echo "Running tests..."
+
+clean:
+	rm -rf $(BUILD_DIR)

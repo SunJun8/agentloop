@@ -1,0 +1,20 @@
+# Agent Configuration Example
+# Copy to /data/.agent/agent.conf and edit
+
+[llm]
+# API endpoint (optional, uses default if not set)
+# api_url = https://api.anthropic.com/v1/messages
+
+# Model to use
+# model = claude-sonnet-4-6
+
+# Max tokens per response
+# max_tokens = 1024
+
+[storage]
+# Base path for agent data
+base_path = /data/.agent
+
+[logging]
+# Log level: debug, info, warn, error
+# log_level = info

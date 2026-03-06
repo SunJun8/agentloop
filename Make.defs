@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_AGENT),y)
+CONFIGURED_APPS += agent
+endif

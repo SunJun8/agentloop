@@ -1,0 +1,47 @@
+config AGENT
+    bool "AI Agent Framework"
+    default n
+    depends on NETUTILS_CJSON
+    select NETUTILS_CJSON
+    ---help---
+      Enable the AI Agent framework for embedded systems.
+
+if AGENT
+
+config AGENT_MAX_TOOLS
+    int "Maximum number of registered tools"
+    default 16
+
+config AGENT_MAX_SKILLS
+    int "Maximum number of skills"
+    default 16
+
+config AGENT_MAX_TOOL_ITER
+    int "Maximum tool iterations per request"
+    default 5
+
+config AGENT_MAX_MESSAGE_SIZE
+    int "Maximum message size in bytes"
+    default 4096
+
+config AGENT_DEBUG
+    bool "Enable agent debug output"
+    default n
+
+config AGENT_PATH
+    string "Agent storage base path"
+    default "/data/.agent"
+
+config AGENT_LLM_API_URL
+    string "LLM API endpoint URL"
+    default "https://api.anthropic.com/v1/messages"
+
+config AGENT_LLM_MODEL
+    string "LLM model identifier"
+    default "claude-sonnet-4-6"
+
+config AGENT_LLM_MAX_TOKENS
+    int "Maximum tokens per response"
+    default 1024
+
+endif
